@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+target/
+dbt_packages/
+logs/
+*.duckdb
+*.duckdb.wal
+.user.yml
+.env
+dbt_project/dashboard/sales_pipeline_dashboard.html

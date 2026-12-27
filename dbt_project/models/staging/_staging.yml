@@ -1,0 +1,62 @@
+models:
+  - name: stg_crm_opportunities
+    description: >
+      Cleaned CRM opportunities. One row per opportunity. Light-touch typing and
+      trimming only; no business logic.
+    columns:
+      - name: opportunity_id
+        description: Natural key of the opportunity (e.g. OPP-001).
+      - name: opportunity_name
+        description: Display name of the opportunity.
+      - name: owner_id
+        description: Employee ID of the opportunity owner. Foreign key to stg_sales_people.
+      - name: amount
+        description: Opportunity amount. Can be null when the amount has not been entered in the CRM.
+      - name: opportunity_created_at
+        description: Timestamp the opportunity was created in the CRM.
+      - name: is_test_record
+        description: True when the record is a test/dummy opportunity that must be excluded from reporting.
+
+  - name: stg_sales_people
+    description: Cleaned sales people directory. One row per employee.
+    columns:
+      - name: employee_id
+        description: Natural key of the employee (e.g. E001).
+      - name: employee_name
+        description: Full name of the employee.
+      - name: employee_role
+        description: Job role of the employee.
+      - name: team_lead
+        description: Name of the team lead the employee reports to.
+      - name: is_active
+        description: True when the employee is currently active.
+
+  - name: stg_opportunity_stage_history
+    description: Cleaned opportunity stage-change events. One row per stage change event.
+    columns:
+      - name: stage_event_id
+        description: Unique ID of the stage change event. Monotonically increasing; used as a tie-breaker.
+      - name: opportunity_id
+        description: Opportunity the stage change belongs to.
+      - name: stage_name
+        description: Stage the opportunity moved into.
+      - name: stage_changed_at
+        description: Timestamp of the stage change.
+
+  - name: stg_crm_tasks
+    description: Cleaned CRM tasks. One row per task.
+    columns:
+      - name: task_id
+        description: Natural key of the task.
+      - name: opportunity_id
+        description: >
+          Opportunity the task belongs to. Null for orphan tasks that are not linked
+          to any opportunity (these are excluded downstream).
+      - name: task_status
+        description: CRM task status. A task is open when status is not 'Completed'.
+      - name: task_created_at
+        description: Timestamp the task was created.
+      - name: task_due_date
+        description: Due date of the task. Can be null (such tasks can never be overdue).
+      - name: task_completed_at
+        description: Timestamp the task was completed. Populated only for completed tasks.

@@ -1,0 +1,18 @@
+exposures:
+  - name: sales_pipeline_follow_up_dashboard
+    label: Sales Pipeline Follow-up Dashboard
+    type: dashboard
+    maturity: medium
+    url: file:///dashboard/sales_pipeline_dashboard.html
+    description: >
+      One-page dashboard used by Sales Operations and team leads to prioritise
+      follow-up on active opportunities. Shows KPI summary (eligible active pipeline
+      amount, stale pipeline amount, stale pipeline rate, stale opportunity count,
+      pipeline requiring follow-up amount), a team-lead comparison, a pipeline
+      bottleneck view by current stage, and a follow-up queue. KPI definitions match
+      the dbt semantic-layer metrics defined on fct_sales_pipeline_health.
+    depends_on:
+      - ref('fct_sales_pipeline_health')
+    owner:
+      name: Sales Operations Analytics
+      email: sales-ops-analytics@example.com

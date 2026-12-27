@@ -1,0 +1,30 @@
+name: sales_pipeline
+version: "1.0.0"
+config-version: 2
+
+profile: sales_pipeline
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # All "as of" logic (stale, overdue, recent follow-up) is evaluated against this date.
+  # Override at runtime: dbt build --vars '{reporting_date: "2026-09-01"}'
+  reporting_date: "2026-08-20"
+  stale_threshold_days: 14
+  recent_follow_up_window_days: 14
+
+models:
+  sales_pipeline:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+    utilities:
+      +materialized: table
